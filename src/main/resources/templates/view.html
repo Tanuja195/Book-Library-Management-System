@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+
+<h2>All Books Details</h2>
+
+<table border="1"> 
+	<tr>
+		<th>Book ID</th>
+		<th>Name</th>
+		<th>Author</th>
+		<th>Price</th>
+		<th></th>
+	</tr>
+	<tr th:each =" b : ${books}" >
+	
+		<td th:text="${b.id}"></td>
+		<td th:text="${b.name}"> </td>
+		<td th:text="${b.author}"></td>
+		<td th:text="${b.price}"></td>
+		
+		<td>
+			<a th:href="@{delete/{id} (id=${b.id})}"><button>Delete</button></a>
+			<a th:href="@{/edit/{id} (id=${b.id})}"><button>Edit</button></a>
+			
+		</td>
+	</tr>
+
+</table>
+
+<br><br>
+
+<a th:href="@{/register}"><button>Add New Book</button></a>
+</body>
+</html>
